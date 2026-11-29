@@ -1,0 +1,29 @@
+{
+  "name": "Neumbi Kemgang Zeusse",
+  "displayName": "Zeusse Neumbi",
+  "handle": "zeusse-neumbi",
+  "location": "Douala, Cameroon",
+  "timezone": "Africa/Douala",
+  "positioning": "Backend & AI engineer building source-grounded learning systems in Douala.",
+  "tagline": "I build systems where every answer can be traced to its source.",
+  "availability": "Open to remote internships and junior backend/AI roles.",
+  "email": "zeusseneumbi@gmail.com",
+  "links": {
+    "github": "https://github.com/Zeusse-Neumbi",
+    "linkedin": "https://www.linkedin.com/in/zeusse-neumbi/",
+    "org": "https://github.com/G6CODERS"
+  },
+  "education": [
+    {
+      "school": "ENSPD — École Nationale Supérieure Polytechnique de Douala",
+      "programme": "M.Sc. Software Engineering",
+      "period": "2025 — present"
+    },
+    {
+      "school": "Université de Ngaoundéré",
+      "programme": "Licence en Informatique",
+      "period": "2022 — 2026"
+    }
+  ],
+  "languages": ["French", "English"]
+}

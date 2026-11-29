@@ -1,0 +1,52 @@
+{
+  "generated_at": "2026-11-28",
+  "note": "Every numeral shown on the site must exist in this file. Regenerate from the source repositories before each release.",
+  "zearn": {
+    "tests_phpunit": 460,
+    "tests_vitest": 73,
+    "tests_python": 104,
+    "tests_e2e": 11,
+    "ci_jobs": 9,
+    "migrations": 41,
+    "adrs": 12,
+    "p95_today_ms": 172,
+    "planner_before_s": 4.97,
+    "planner_after_ms": 125,
+    "today_before_s": 5.16,
+    "today_after_ms": 165,
+    "blind_agreement_pct": 92.9,
+    "blind_target_pct": 95,
+    "audit_defect_upper_pct": 5.57,
+    "provider_errors": 22,
+    "documents_evaluated": 25,
+    "sections_evaluated": 1547,
+    "chunks_evaluated": 1402,
+    "home_states": 11
+  },
+  "zteam": {
+    "tests_vitest": 158,
+    "tests_pytest": 89,
+    "tests_e2e": 9,
+    "ci_workflows": 6,
+    "adrs": 21,
+    "tests_total": 247,
+    "fulfulde_units": 115,
+    "yemba_units": 103,
+    "yemba_withheld": 12
+  },
+  "mdeditor": {
+    "tests_frontend": 37,
+    "tests_rust": 15,
+    "tests_total": 52,
+    "platforms": 5
+  },
+  "studio": {
+    "ci_workflows": 14,
+    "adrs": 12,
+    "repos": 4
+  },
+  "profile": {
+    "public_repos": 6,
+    "contributions": 447
+  }
+}

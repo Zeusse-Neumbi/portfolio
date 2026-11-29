@@ -1,0 +1,69 @@
+/* ---------------------------------------------------------------------------
+ * tokens.css — paper-and-ink, adapted from OpenDesign's "kami" print system.
+ * One accent: ZearnAI teal. No pure black, no pure white, no gradients.
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* surface */
+  --bg: #f5f1e8;
+  --surface: #faf9f5;
+  --surface-warm: #e8e6dc;
+
+  /* foreground */
+  --fg: #141413;
+  --fg-2: #3d3d3a;
+  --muted: #6b6a64;
+  --meta: #8a8578;
+
+  /* lines */
+  --border: #ded8c9;
+  --border-soft: #ebe6da;
+
+  /* accent — used on <= 5% of any screen */
+  --accent: #0e5c57;
+  --accent-hover: #0b4a46;
+  --accent-on: #f5f1e8;
+
+  /* semantic, used rarely */
+  --success: #346538;
+  --warn: #956400;
+  --danger: #9f2f2d;
+
+  /* type — system stacks. Self-hosted variable fonts are deferred until the
+     network allows a reliable download; see docs/decisions/0001. */
+  --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --font-body: -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.5rem;
+
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  /* layout */
+  --measure: 68ch;
+  --page: 1200px;
+  --gutter: 32px;
+
+  /* motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* elevation — one level only */
+  --ring: 0 0 0 1px var(--border);
+  --lift: 0 1px 2px rgba(20, 20, 19, 0.05);
+}

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neumbi Kemgang Zeusse — CV</title>
+  <meta name="robots" content="noindex" />
+  <style>
+    @page { size: A4; margin: 13mm 14mm 12mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #fff; color: #141413; }
+    body {
+      font-family: -apple-system, "Segoe UI", "Helvetica Neue", Arial, "Liberation Sans", sans-serif;
+      font-size: 9.55pt;
+      line-height: 1.35;
+      max-width: 182mm;
+      margin: 0 auto;
+      padding: 6mm 0;
+    }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; margin: 0; }
+    h1 { font-size: 21pt; letter-spacing: -0.02em; line-height: 1.02; }
+    h2 {
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      font-size: 7.4pt; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: #0e5c57; margin: 0 0 4px;
+    }
+    h3 { font-size: 10.6pt; margin: 0; letter-spacing: -0.01em; }
+    p { margin: 0 0 4px; }
+    a { color: #141413; text-decoration: none; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; padding: 6px 10px;
+      background: #141413; color: #fff; font-size: 9pt;
+    }
+    .skip-link:focus { left: 8px; top: 8px; }
+    .header { border-bottom: 1px solid #ded8c9; padding-bottom: 7px; margin-bottom: 10px; }
+    .role { font-size: 10.6pt; margin-top: 2px; color: #3d3d3a; }
+    .contact {
+      margin-top: 4px; font-family: ui-monospace, Menlo, Consolas, monospace;
+      font-size: 7.4pt; color: #504e49; letter-spacing: 0.02em;
+    }
+    .contact span + span::before { content: " · "; color: #8a8578; }
+    section { margin-bottom: 9px; }
+    .item { margin-bottom: 6px; }
+    .item-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .when { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 7.4pt; color: #6b6a64; white-space: nowrap; }
+    .where { font-size: 8.8pt; color: #6b6a64; margin-top: 0; }
+    ul { margin: 2px 0 0; padding-left: 13px; }
+    li { margin-bottom: 1.5px; }
+    .num { font-variant-numeric: tabular-nums; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+    .label { font-weight: 600; }
+    .skills p { margin: 0 0 2px; }
+    .edu { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; align-items: baseline; }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <main id="main">
+    <header class="header">
+      <h1>Neumbi Kemgang Zeusse</h1>
+      <p class="role">Backend &amp; AI Engineer</p>
+      <p class="contact">
+        <span>Douala, Cameroon (GMT+1)</span>
+        <span>zeusseneumbi@gmail.com</span>
+        <span>github.com/Zeusse-Neumbi</span>
+        <span>linkedin.com/in/zeusse-neumbi</span>
+        <span>zeusse-neumbi.me</span>
+      </p>
+    </header>
+
+    <section>
+      <h2>Summary</h2>
+      <p>
+        Backend and AI engineer building systems where generated output must be
+        traceable to a source. Currently ZearnAI: a Laravel and pgvector study
+        platform with a Python ingestion sidecar and a nine-job CI pipeline.
+        M.Sc. software engineering student at ENSPD. Available for remote
+        internships and junior backend/AI roles.
+      </p>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>ZearnAI — independent project</h3>
+          <span class="when">Oct 2026 — present</span>
+        </div>
+        <p class="where">Douala · design, backend, ingestion, frontend</p>
+        <ul>
+          <li>Designed a two-tier evidence model: every generated question is grounded in a learner-approved passage, and no question is shown without a citation.</li>
+          <li>Built a Python ingestion sidecar (OCR, layout analysis, section classification) with a transactional boundary; the sidecar never writes application rows.</li>
+          <li>Replaced an LLM-generated schedule with a deterministic planner; profiling took the Today page from <span class="num">5.16 s</span> to <span class="num">165 ms</span> and the ranking step from <span class="num">4.97 s</span> to <span class="num">125 ms</span>.</li>
+          <li>Maintained <span class="num">460</span> PHPUnit, <span class="num">73</span> frontend, <span class="num">104</span> Python, and <span class="num">11</span> end-to-end tests across <span class="num">9</span> CI jobs.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>G6CODERS — owner and engineer</h3>
+          <span class="when">2025 — present</span>
+        </div>
+        <p class="where">Student-run software studio, Polytech Douala</p>
+        <ul>
+          <li>Split the product into a public student client and a private Laravel API, joined by an OpenAPI 3.1 contract with generated-client drift and breaking-change checks.</li>
+          <li>Wrote the CI policy layer (pull-request policy, direct-push audit, CodeQL, security scanning) and recorded <span class="num">12</span> ADRs across <span class="num">14</span> workflows.</li>
+        </ul>
+      </div>
+
+      <div class="item">
+        <div class="item-head">
+          <h3>ENSAI — IT intern</h3>
+          <span class="when">Jul — Sep 2026</span>
+        </div>
+        <p class="where">Academic management automation</p>
+        <ul>
+          <li>Automated academic management workflows for a university department, replacing manual spreadsheet processes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Selected projects</h2>
+      <div class="two">
+        <div class="item">
+          <h3>Z-Team Lingua</h3>
+          <p class="where">TypeScript, Chrome MV3, FastAPI, NLLB-200</p>
+          <p>A local-first Chrome extension that translates a financial interface into Fulfulde and speaks it, keeping amounts, names, and identifiers byte-identical. <span class="num">247</span> tests, <span class="num">6</span> CI workflows.</p>
+        </div>
+        <div class="item">
+          <h3>MD Editor</h3>
+          <p class="where">Tauri 2, Rust, React 19</p>
+          <p>A desktop Markdown editor with split-pane preview, a folder workspace, and sanitised rendering. Installers for <span class="num">5</span> platforms; <span class="num">52</span> tests.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu">
+        <div><h3>ENSPD — École Nationale Supérieure Polytechnique de Douala</h3><p class="where">M.Sc. Software Engineering</p></div>
+        <span class="when">2025 — present</span>
+      </div>
+      <div class="edu" style="margin-top:3px">
+        <div><h3>Université de Ngaoundéré</h3><p class="where">Licence en Informatique</p></div>
+        <span class="when">2022 — 2026</span>
+      </div>
+    </section>
+
+    <section class="skills">
+      <h2>Skills</h2>
+      <p><span class="label">Backend:</span> PHP/Laravel, Python, TypeScript, Java, REST, OpenAPI</p>
+      <p><span class="label">Data &amp; AI:</span> PostgreSQL, pgvector, Redis, document ingestion, OCR, retrieval evaluation</p>
+      <p><span class="label">Infrastructure:</span> Docker, GitHub Actions, Linux, Prometheus, Grafana</p>
+      <p><span class="label">Languages:</span> French, English</p>
+    </section>
+  </main>
+</body>
+</html>

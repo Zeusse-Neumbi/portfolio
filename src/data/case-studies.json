@@ -1,0 +1,493 @@
+[
+  {
+    "slug": "zearn-ai",
+    "name": "ZearnAI",
+    "claim": "A study platform that refuses to generate a question it cannot cite.",
+    "summary": "Learners upload their own course material. ZearnAI drafts an outline, builds a daily plan, and generates practice questions that stay traceable to the learner's own pages.",
+    "status": "Private source · public case study",
+    "role": "Solo engineer — architecture, ingestion, backend, frontend",
+    "timeframe": "October 2026 — present",
+    "year": "2026",
+    "stack": [
+      "Laravel 13",
+      "PHP 8.5",
+      "PostgreSQL 16 + pgvector",
+      "Python 3.12",
+      "React 19",
+      "Redis"
+    ],
+    "metricValue": "172 ms",
+    "metricLabel": "p95, Today page",
+    "metrics": [
+      {
+        "value": "172 ms",
+        "label": "p95 latency, Today page"
+      },
+      {
+        "value": "460",
+        "label": "PHPUnit tests"
+      },
+      {
+        "value": "9",
+        "label": "CI jobs on every PR"
+      },
+      {
+        "value": "92.9%",
+        "label": "blind agreement, target 95%"
+      }
+    ],
+    "sections": [
+      {
+        "id": "context",
+        "heading": "Context",
+        "body": [
+          "Students preparing for Cameroonian university exams work from a handful of past papers, photocopied handouts, and scanned compilations. The material is scarce, uneven, and often only available as images. Generic AI assistants answer confidently from general knowledge, which is exactly the wrong property for exam preparation: an invented fact is worse than no fact.",
+          "ZearnAI starts from the opposite constraint. A learner uploads their own documents, approves the outline the system proposes, and then studies through reading, practice questions, mistake review, and timed mocks. Every generated claim and every question must be traceable to a passage the learner supplied."
+        ]
+      },
+      {
+        "id": "constraints",
+        "heading": "Constraints",
+        "body": [
+          "The constraints shaped the architecture more than any feature request."
+        ],
+        "items": [
+          "Learner documents are private and must never leave the machine running the stack.",
+          "Embeddings run locally, so retrieval quality has to survive a small 640-dimensional model.",
+          "Scanned PDFs contain forewords, answer keys, and administrative pages that must not become quiz material.",
+          "The whole stack has to run on a laptop, with one command, for a small cohort of users."
+        ]
+      },
+      {
+        "id": "architecture",
+        "heading": "Architecture",
+        "body": [
+          "A Laravel application owns the domain: works, sections, questions, plans, and review state. A Python sidecar owns the messy part — OCR, layout analysis, section classification, and embeddings. The boundary is transactional: Python writes artefacts, Laravel imports them in a transaction. The sidecar never writes application rows, so a failed ingestion cannot leave a half-built study plan.",
+          "PostgreSQL with pgvector stores chunks and their vectors. Redis and Horizon handle the queue. The frontend is Inertia with React, server-rendered on first load, which keeps the reading surface fast and the app usable on a phone."
+        ],
+        "figure": {
+          "src": "/images/zearn-today.webp",
+          "alt": "ZearnAI Today page: a daily plan with review, read, and practice tasks, on a warm paper background with a teal accent.",
+          "caption": "Fig. 01 — The Today surface. Every task is derived from the learner's approved outline, not from a generic syllabus.",
+          "width": 1440,
+          "height": 1230
+        }
+      },
+      {
+        "id": "decisions",
+        "heading": "Decisions",
+        "body": [
+          "Three choices explain most of the codebase."
+        ]
+      },
+      {
+        "id": "evidence",
+        "heading": "Evidence",
+        "body": [
+          "The planner was the slowest surface. Profiling showed a ranking step taking 4.97 seconds on a 25-document corpus; replacing it with a precomputed topic ranking brought the step to 125 milliseconds and the Today page from 5.16 seconds to 165 milliseconds at p50.",
+          "Retrieval quality is measured against a labelled set. The current blind agreement between candidate answers and the reference is 92.9%, short of the 95% target. The audit defect interval has an upper bound of 5.57%, with 22 provider errors recorded during the run. Those numbers are published because they are the honest state of the system."
+        ],
+        "figure": {
+          "src": "/images/zearn-practice.webp",
+          "alt": "ZearnAI practice screen showing a multiple-choice question with its source passage and a citation marker.",
+          "caption": "Fig. 02 — Practice questions carry their source. A question without a supporting passage is not shown.",
+          "width": 1440,
+          "height": 1284
+        }
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Two tiers of evidence",
+        "body": "A claim is either a verified quote from a learner-approved page, or a grounded composition built only from verified quotes. There is no third tier.",
+        "cost": "Some questions simply cannot be generated. Coverage is lower than a system that lets the model improvise."
+      },
+      {
+        "title": "Section roles gate generation",
+        "body": "Every section is classified before it can be used. Forewords, tables of contents, and answer keys are excluded from question generation by default.",
+        "cost": "More ingestion rules and a review step for the learner, which slows first-run onboarding."
+      },
+      {
+        "title": "A deterministic planner, not an LLM schedule",
+        "body": "The daily plan is computed from exam date, remaining sections, and past performance. The model writes explanations; it does not decide what to study.",
+        "cost": "The plan cannot improvise around a learner's vague request, and the planner is real code that has to be tested."
+      }
+    ],
+    "limits": [
+      "The 100-claim human calibration set is still unlabelled, so the published agreement figure is a lower-confidence estimate.",
+      "Blind agreement is 92.9% against a 95% target. The gap is real and not hidden.",
+      "There is no public hosted instance yet. The source is private because it contains learner material.",
+      "Provider errors during evaluation (22) were recorded rather than smoothed out of the report."
+    ],
+    "links": [
+      {
+        "label": "Case-study write-up",
+        "href": "https://github.com/Zeusse-Neumbi/preps-showcase#readme"
+      },
+      {
+        "label": "Public case-study repository",
+        "href": "https://github.com/Zeusse-Neumbi/preps-showcase"
+      }
+    ]
+  },
+  {
+    "slug": "z-team-lingua",
+    "name": "Z-Team Lingua",
+    "claim": "A local-first Fulfulde accessibility layer for digital financial services.",
+    "summary": "A Chrome extension that translates a banking interface in place and speaks it aloud, without ever altering an amount, a name, or an account number.",
+    "status": "Public · source-available release",
+    "role": "Implementation lead — extension, local service, evaluation",
+    "timeframe": "November 2026",
+    "year": "2026",
+    "stack": [
+      "TypeScript",
+      "Chrome MV3",
+      "React 19",
+      "FastAPI",
+      "NLLB-200",
+      "Playwright"
+    ],
+    "metricValue": "247",
+    "metricLabel": "automated tests",
+    "metrics": [
+      {
+        "value": "247",
+        "label": "automated tests (Vitest + pytest)"
+      },
+      {
+        "value": "115/115",
+        "label": "Fulfulde translation units"
+      },
+      {
+        "value": "6",
+        "label": "CI workflows"
+      },
+      {
+        "value": "0",
+        "label": "page bytes sent off-device"
+      }
+    ],
+    "sections": [
+      {
+        "id": "context",
+        "heading": "Context",
+        "body": [
+          "Digital financial services in Cameroon assume French or English literacy. Fulfulde and Yemba speakers can use a mobile wallet but cannot reliably read the fees, the confirmation screen, or the error message. Adding a language toggle to a bank's product is expensive, slow, and usually not on the roadmap.",
+          "Z-Team Lingua attaches to the existing interface instead. It reads the visible text, translates it in place, and speaks it when a voice is available. It never modifies the service's source code and never sends page data off the device."
+        ]
+      },
+      {
+        "id": "constraints",
+        "heading": "Constraints",
+        "body": [
+          "A translation layer over a financial interface is a safety-critical component, even when it looks like a convenience feature."
+        ],
+        "items": [
+          "Amounts, fees, names, account numbers, phone numbers, references, and user input must remain byte-identical.",
+          "All processing stays local: no cloud LLM, no API key, no telemetry.",
+          "The extension has to survive re-renders, modals, and single-page navigation.",
+          "Fulfulde and Yemba are low-resource languages with limited validated parallel text."
+        ]
+      },
+      {
+        "id": "architecture",
+        "heading": "Architecture",
+        "body": [
+          "A Manifest V3 extension walks the DOM, extracts translatable spans, and sends only those spans to a loopback FastAPI service. The service translates with an int8 NLLB-200 model, returns text and timing, and the extension writes it back in place. Translation packs are data, not code, so a new language does not require a new release of the extension logic.",
+          "A protected-value pass runs before translation and after it. If a candidate output changes a number, a name, or an identifier, the span is rejected rather than shown."
+        ],
+        "figure": {
+          "src": "/images/zteam-home.webp",
+          "alt": "Z-Team Lingua translating a banking home screen into Fulfulde, with the original amounts preserved.",
+          "caption": "Fig. 01 — Translation in place. The layout, the amounts, and the identifiers are untouched.",
+          "width": 1280,
+          "height": 1198
+        }
+      },
+      {
+        "id": "decisions",
+        "heading": "Decisions",
+        "body": [
+          "The safety rules were more important than the coverage numbers."
+        ]
+      },
+      {
+        "id": "evidence",
+        "heading": "Evidence",
+        "body": [
+          "The release ships as a signed zip with checksums, a language-listening pack, and technical notes in French and English. The test suite covers the translation pipeline, the protected-value guard, and end-to-end flows in a browser.",
+          "Fulfulde ships with 115 of 115 translation units. Yemba ships with 103 of 115: twelve units were withheld because the draft lost a protected value in evaluation."
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Protect values, not words",
+        "body": "The guard operates on the semantic class of a span, not on a blocklist. Numbers, currency, names, and references are frozen before translation and checked after it.",
+        "cost": "The extension refuses to translate some sentences entirely, which can look like a missing feature."
+      },
+      {
+        "title": "Local loopback instead of a cloud API",
+        "body": "A small local service keeps the privacy claim verifiable and removes inference cost from the product.",
+        "cost": "Installation is heavier and the first run has to download a model."
+      },
+      {
+        "title": "Ship machine translation as machine translation",
+        "body": "Every pack reports its validation state. A pack that has not been reviewed by a native speaker says so, in the product and in the repository.",
+        "cost": "The demo looks less finished than a system that hides the caveat."
+      }
+    ],
+    "limits": [
+      "No native-speaker validation session has run. Every pack reports itself as unvalidated.",
+      "Yemba is a data-only pack and its voice is API-only.",
+      "The repository is source-available under a non-commercial licence, not OSI open source.",
+      "There is no public demo video yet; the release notes describe the flow instead."
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/Zeusse-Neumbi/z-team-lingua"
+      },
+      {
+        "label": "Release v0.3.0",
+        "href": "https://github.com/Zeusse-Neumbi/z-team-lingua/releases/tag/v0.3.0-preselection"
+      }
+    ]
+  },
+  {
+    "slug": "md-file-editor",
+    "name": "MD Editor",
+    "claim": "A focused desktop Markdown editor that ships real installers for five platforms.",
+    "summary": "Split-pane live preview, a folder workspace, autosave, and sanitised rendering — built with Tauri 2 and Rust instead of a browser tab.",
+    "status": "Public · released",
+    "role": "Solo engineer — product, frontend, Rust backend, release engineering",
+    "timeframe": "June 2026 — November 2026",
+    "year": "2026",
+    "stack": [
+      "Tauri 2",
+      "Rust 2024",
+      "React 19",
+      "TypeScript",
+      "CodeMirror 6"
+    ],
+    "metricValue": "5",
+    "metricLabel": "platform installers",
+    "metrics": [
+      {
+        "value": "5",
+        "label": "platform installers"
+      },
+      {
+        "value": "52",
+        "label": "tests (37 frontend, 15 Rust)"
+      },
+      {
+        "value": "3",
+        "label": "operating systems"
+      },
+      {
+        "value": "1",
+        "label": "binary, no runtime"
+      }
+    ],
+    "sections": [
+      {
+        "id": "context",
+        "heading": "Context",
+        "body": [
+          "Most Markdown editors are either a browser tab with a preview pane, or a full IDE with a plugin ecosystem and a startup time to match. For writing documentation and study notes, both are too much.",
+          "MD Editor is the smaller tool: open a file or a folder, write, see the result, save. It is a desktop application because the files are on the desktop."
+        ]
+      },
+      {
+        "id": "constraints",
+        "heading": "Constraints",
+        "body": [
+          "The interesting constraints were about trust and distribution."
+        ],
+        "items": [
+          "Rendered Markdown must not be able to execute scripts.",
+          "The renderer has to handle fenced code, tables, and task lists without a plugin system.",
+          "A single codebase must produce Linux, macOS, and Windows installers.",
+          "The binary has to stay small enough to download on a slow connection."
+        ]
+      },
+      {
+        "id": "architecture",
+        "heading": "Architecture",
+        "body": [
+          "Rust owns the filesystem, the window, and the release surface. React owns the editor and preview. Commands are narrow: read, write, list a directory, and open a path chosen by the user. There is no shell access and no arbitrary path traversal from the webview.",
+          "The preview pipeline is marked, highlight.js, and DOMPurify. Rendering happens in the webview, sanitisation happens before insertion, and the Rust side never evaluates document content."
+        ],
+        "figure": {
+          "src": "/images/mdeditor.webp",
+          "alt": "MD Editor showing a split pane: a Markdown document on the left and its rendered preview on the right.",
+          "caption": "Fig. 01 — The workspace. Files on the left, source in the middle, rendered output on the right.",
+          "width": 1440,
+          "height": 960
+        }
+      },
+      {
+        "id": "decisions",
+        "heading": "Decisions",
+        "body": [
+          "Shipping was treated as part of the product, not as an afterthought."
+        ]
+      },
+      {
+        "id": "evidence",
+        "heading": "Evidence",
+        "body": [
+          "A release workflow builds Debian, RPM, AppImage, macOS disk images, and Windows installers from one tag. The test suite covers the editor state, the file tree, keyboard shortcuts, and the Rust commands. The repository is public and the binaries are downloadable."
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Rust owns the filesystem",
+        "body": "The webview can only ask for a file operation. It cannot construct an arbitrary path or run a command.",
+        "cost": "More IPC plumbing than calling the browser File API, and a Rust toolchain in the build."
+      },
+      {
+        "title": "No plugin system",
+        "body": "A fixed Markdown pipeline is easier to secure and to test than an extension API.",
+        "cost": "Users who want custom syntax have to fork it."
+      },
+      {
+        "title": "Ship installers from day one",
+        "body": "A desktop app that only builds from source is a repository, not a product.",
+        "cost": "Release engineering took roughly as long as the editor itself."
+      }
+    ],
+    "limits": [
+      "No cloud sync and no collaboration; the file is the source of truth.",
+      "No plugin ecosystem.",
+      "The UI is deliberately narrow: one window, one workspace."
+    ],
+    "links": [
+      {
+        "label": "Repository",
+        "href": "https://github.com/Zeusse-Neumbi/md-file-editor"
+      },
+      {
+        "label": "Releases",
+        "href": "https://github.com/Zeusse-Neumbi/md-file-editor/releases"
+      }
+    ]
+  },
+  {
+    "slug": "g6coders",
+    "name": "G6CODERS",
+    "claim": "A two-person studio that sets engineering standards before it ships product.",
+    "summary": "A public student client and a private API, joined by an OpenAPI contract with drift and breaking-change checks — built by a small team on the free GitHub plan.",
+    "status": "Team project · in progress",
+    "role": "Owner — architecture, CI policy, contract testing",
+    "timeframe": "2025 — present",
+    "year": "2026",
+    "stack": [
+      "Next.js",
+      "Laravel",
+      "OpenAPI",
+      "GitHub Actions",
+      "PostgreSQL"
+    ],
+    "metricValue": "14",
+    "metricLabel": "CI workflows",
+    "metrics": [
+      {
+        "value": "14",
+        "label": "CI workflows across four repos"
+      },
+      {
+        "value": "12",
+        "label": "architecture decision records"
+      },
+      {
+        "value": "2",
+        "label": "repositories joined by one contract"
+      },
+      {
+        "value": "1",
+        "label": "public API surface"
+      }
+    ],
+    "sections": [
+      {
+        "id": "context",
+        "heading": "Context",
+        "body": [
+          "G6CODERS is a student-run software studio at Polytech Douala. It builds learning products, including PolyExam, and delivers web systems for local organisations.",
+          "The engineering problem is common to small teams: the client needs to be public and the API needs to stay private, but the boundary between them drifts the moment two people work in parallel."
+        ]
+      },
+      {
+        "id": "constraints",
+        "heading": "Constraints",
+        "body": [
+          "The constraints came from the team and the plan, not from the technology."
+        ],
+        "items": [
+          "The GitHub organisation is on the free plan, so branch protection and policy enforcement are limited.",
+          "One developer owns the client, another owns the API, and neither can block on the other.",
+          "Client work stays private; only the student-facing contract is public.",
+          "The team is small and part-time, so process has to be cheap to follow."
+        ]
+      },
+      {
+        "id": "architecture",
+        "heading": "Architecture",
+        "body": [
+          "The client is a Next.js application that talks to a Laravel API through a generated TypeScript client. The contract is an OpenAPI 3.1 document that contains only student-facing endpoints. The private API can grow behind it without leaking administrative routes into the public surface.",
+          "Two CI jobs protect the boundary: one fails when the committed contract and the generated client disagree, and one uses oasdiff to fail on a breaking change to the public schema. A pull-request policy workflow stands in for the branch protection rules the free plan does not provide."
+        ]
+      },
+      {
+        "id": "decisions",
+        "heading": "Decisions",
+        "body": [
+          "Most of the work went into making the boundary cheap to respect."
+        ]
+      },
+      {
+        "id": "evidence",
+        "heading": "Evidence",
+        "body": [
+          "Across four repositories the organisation runs fourteen workflows: CI, security scanning, CodeQL, contract drift, contract breaking changes, pull-request policy, direct-push audit, and release. Twelve ADRs record the reasoning, including the public/private split and the contract-first rule."
+        ]
+      }
+    ],
+    "decisions": [
+      {
+        "title": "Contract first, generated client second",
+        "body": "The OpenAPI document is the source of truth. The client is generated from it, so a route change that is not in the contract cannot silently ship.",
+        "cost": "Every endpoint change needs a contract edit before the code, which slows small fixes."
+      },
+      {
+        "title": "Public client, private API",
+        "body": "Splitting the repositories keeps administrative routes and business logic out of the public surface.",
+        "cost": "Two pull requests for one feature, and a contract version to manage."
+      },
+      {
+        "title": "Policy in CI, not in settings",
+        "body": "Because the free plan limits branch protection, the rules live in workflows that anyone can read and audit.",
+        "cost": "Some rules can be bypassed by an admin, so they are a convention backed by automation rather than a hard guarantee."
+      }
+    ],
+    "limits": [
+      "PolyExam v2 is a scaffold: authentication, product screens, and payments are intentionally not built yet.",
+      "The studio site has no public URL at the time of writing.",
+      "The contract currently exposes only the health endpoint.",
+      "Policy workflows are weaker than real branch protection on a paid plan."
+    ],
+    "links": [
+      {
+        "label": "Organisation",
+        "href": "https://github.com/G6CODERS"
+      },
+      {
+        "label": "Public client",
+        "href": "https://github.com/G6CODERS/polyexam-web"
+      }
+    ]
+  }
+]

@@ -1,0 +1,45 @@
+# STATUS
+
+**Project:** zeusse-neumbi.me portfolio
+**Phase:** Site foundation — buildable and verified
+**Last updated:** 2026-11-29
+
+## Done
+
+- Zero-dependency static builder (`scripts/build.mjs`, ~50 ms, no install)
+- Print/editorial design tokens and global styles
+- Layout with SEO, Open Graph, Person JSON-LD, skip link
+- Pages: home, work index, four case studies, about, for-clients, 404
+- Data layer: identity, metrics, case studies, supporting projects
+- Verification: numerals, internal links, case-study structure, static a11y
+- `robots.txt`, `llms.txt`, sitemap, favicon, Open Graph image
+- Pre-optimised case-study images (WebP, 43–107 KB)
+
+## Verified
+
+```
+build: 9 pages → dist/
+verify-numbers: OK — 9 pages, all numerals traced to data.
+verify-links: OK — 15 unique internal targets resolve.
+verify-claims: OK — 4 case studies, structured and honest.
+verify-a11y: OK — landmarks, lang, single h1, alt text, unique ids.
+```
+
+Visual checks at 1440 and 390 for home, work, case study, about, clients.
+
+## Not done yet
+
+- Custom domain and DNS — **deferred by choice** (H-16 in the plan)
+- External fonts — deferred; system stacks in use (ADR 0001)
+- Writing section and articles
+- Citation-trace demo (Hugging Face Static Space)
+- Lighthouse run on a real host (Chrome available locally, CLI not installed)
+- CV PDFs
+- GitHub repository, issues, and project board (plan S0-08)
+
+## Next
+
+1. Create the public GitHub repository and push this commit.
+2. Seed the 45 tasks as issues and the project board (plan S0-08).
+3. Add `/writing` when the first article is ready.
+4. Deploy to a staging URL; attach `zeusse-neumbi.me` only when ready.

@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "polyglot-db",
+    "name": "Polyglot DB",
+    "claim": "One Laravel workload across MariaDB, MongoDB, and Redis, with Prometheus and Grafana watching.",
+    "metric": "4",
+    "metricLabel": "Grafana dashboards",
+    "stack": ["Laravel", "Docker", "MariaDB", "MongoDB", "Redis"],
+    "year": "2026",
+    "status": "Lab",
+    "href": "https://github.com/Zeusse-Neumbi/polyglot-db"
+  },
+  {
+    "slug": "campus-connect",
+    "name": "Campus Connect",
+    "claim": "A four-portal school management system on Jakarta EE, with role boundaries enforced in the service layer.",
+    "metric": "59",
+    "metricLabel": "JUnit tests",
+    "stack": ["Java 17", "Jakarta EE", "JSP", "SQLite"],
+    "year": "2026",
+    "status": "Complete",
+    "href": "https://github.com/Zeusse-Neumbi/campus-connect"
+  },
+  {
+    "slug": "attendance",
+    "name": "Attendance",
+    "claim": "A BLE and risk-scoring design for 500-seat lecture halls — documented, spiked, and deliberately not shipped.",
+    "metric": "6",
+    "metricLabel": "risk signals",
+    "stack": ["Flutter", "Supabase", "Edge Functions"],
+    "year": "2026",
+    "status": "Design",
+    "href": ""
+  },
+  {
+    "slug": "python-training",
+    "name": "Python Training",
+    "claim": "A three-session beginner course designed for classrooms with no projector and no reliable internet.",
+    "metric": "3",
+    "metricLabel": "sessions",
+    "stack": ["Markdown", "Pandoc", "Python"],
+    "year": "2026",
+    "status": "Taught",
+    "href": ""
+  }
+]

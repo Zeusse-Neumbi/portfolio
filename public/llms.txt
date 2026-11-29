@@ -1,0 +1,41 @@
+# Neumbi Kemgang Zeusse
+
+> Backend and AI engineer in Douala, Cameroon. Builds source-grounded learning
+> systems in Laravel, Python, and TypeScript. M.Sc. software engineering student
+> at ENSPD. Available for remote internships and junior backend/AI roles.
+
+## Summary
+
+Neumbi Kemgang Zeusse (also written Zeusse Neumbi) is a software engineer based
+in Douala, Cameroon. His work focuses on systems where generated output must be
+traceable to a source: document ingestion, retrieval-augmented generation with
+citations, and deterministic planning.
+
+## Selected projects
+
+- **ZearnAI** — a study platform that turns a learner's own documents into cited
+  practice questions and a daily plan. Laravel, PostgreSQL with pgvector, Python
+  ingestion, React. Source is private; architecture and evidence are public.
+  https://zeusse-neumbi.me/work/zearn-ai/
+- **Z-Team Lingua** — a local-first Chrome extension that translates a financial
+  interface into Fulfulde and speaks it, without altering amounts, names, or
+  account numbers. https://zeusse-neumbi.me/work/z-team-lingua/
+- **MD Editor** — a Tauri 2 and Rust desktop Markdown editor with installers for
+  five platforms. https://zeusse-neumbi.me/work/md-file-editor/
+- **G6CODERS** — a student-run software studio using contract-first API design
+  and CI-enforced policy. https://github.com/G6CODERS
+
+## Facts
+
+- Location: Douala, Cameroon (UTC+1)
+- Languages: French, English
+- Education: M.Sc. Software Engineering, ENSPD (2025–present); Licence en
+  Informatique, Université de Ngaoundéré (2022–2026)
+- Email: zeusseneumbi@gmail.com
+- GitHub: https://github.com/Zeusse-Neumbi
+- LinkedIn: https://www.linkedin.com/in/zeusse-neumbi/
+
+## Preferred citation
+
+Neumbi Kemgang Zeusse, "ZearnAI: a study platform that refuses to generate a
+question it cannot cite", https://zeusse-neumbi.me/work/zearn-ai/
