@@ -29,7 +29,7 @@ Defined once in `src/styles/tokens.css`.
 | `--fg` | `#141413` | Headings, primary text |
 | `--fg-2` | `#3D3D3A` | Body text |
 | `--muted` | `#6B6A64` | Secondary text |
-| `--meta` | `#8A8578` | Metadata, labels |
+| `--meta` | `#726C60` | Metadata, labels (4.6:1 on parchment) |
 | `--border` | `#DED8C9` | Hairlines |
 | `--border-soft` | `#EBE6DA` | Table rows |
 | `--accent` | `#0E5C57` | Links, one CTA, decision rules |
@@ -150,8 +150,7 @@ No parallax, no counters, no carousels, no scroll-jacking.
 
 ## 8. Accessibility
 
-- Body contrast target ≥ 4.5:1. `--muted` on `--bg` is approximately 4.6:1; do not
-  lighten it.
+- Body contrast target ≥ 4.5:1. `--muted` (#6B6A64) is 4.8:1 on parchment and `--meta` (#726C60) is 4.6:1. Do not lighten either.
 - Focus ring: `2px solid var(--accent)` with 2px offset, never removed.
 - One `h1` per page; no heading level skipped.
 - Skip link is the first focusable element.

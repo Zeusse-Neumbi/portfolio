@@ -18,14 +18,19 @@
 ## Verified
 
 ```
-build: 9 pages → dist/
-verify-numbers: OK — 9 pages, all numerals traced to data.
-verify-links: OK — 15 unique internal targets resolve.
+build: 10 pages → dist/
+verify-numbers: OK — all numerals traced to data.
+verify-links: OK — 16 unique internal targets resolve.
 verify-claims: OK — 4 case studies, structured and honest.
 verify-a11y: OK — landmarks, lang, single h1, alt text, unique ids.
 ```
 
-Visual checks at 1440 and 390 for home, work, case study, about, clients.
+Lighthouse (local build, mobile preset) on `/`, `/work/`, `/work/zearn-ai/`,
+`/about/`: **100 performance, 100 accessibility, 100 best practices, 100 SEO**.
+LCP 1.1 s, CLS 0, TBT 0 ms. Evidence in `docs/gates/G1/`.
+
+Visual checks at 1440, 768, and 390 for home and case study, plus 1440/390 for
+work, about, clients.
 
 ## Blocked
 

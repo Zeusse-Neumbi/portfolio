@@ -1,0 +1,58 @@
+{
+  "home": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.1\u00a0s",
+      "largest-contentful-paint": "1.1\u00a0s",
+      "cumulative-layout-shift": "0",
+      "total-blocking-time": "0\u00a0ms"
+    }
+  },
+  "work": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.1\u00a0s",
+      "largest-contentful-paint": "1.1\u00a0s",
+      "cumulative-layout-shift": "0",
+      "total-blocking-time": "0\u00a0ms"
+    }
+  },
+  "case": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.1\u00a0s",
+      "largest-contentful-paint": "1.1\u00a0s",
+      "cumulative-layout-shift": "0",
+      "total-blocking-time": "0\u00a0ms"
+    }
+  },
+  "about": {
+    "scores": {
+      "performance": 100,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.1\u00a0s",
+      "largest-contentful-paint": "1.1\u00a0s",
+      "cumulative-layout-shift": "0",
+      "total-blocking-time": "0\u00a0ms"
+    }
+  }
+}
