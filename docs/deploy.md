@@ -6,6 +6,12 @@ it is free, supports private repositories, and offers unlimited static requests.
 The custom domain is **deferred**. Everything below works on the generated
 `*.pages.dev` URL first, and the domain is a later, isolated step.
 
+## 0. Note on GitHub Actions
+
+GitHub Actions is currently blocked at the account level (billing / spending
+limit), so the committed CI and deploy workflows will not start yet. This does
+not block deployment: the Cloudflare Pages dashboard builds the site itself.
+
 ## 1. Build
 
 ```bash

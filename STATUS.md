@@ -27,6 +27,13 @@ verify-a11y: OK — landmarks, lang, single h1, alt text, unique ids.
 
 Visual checks at 1440 and 390 for home, work, case study, about, clients.
 
+## Blocked
+
+- **GitHub Actions does not run.** The account has a billing failure / spending
+  limit block. The workflow files are valid; they will run once billing is
+  resolved. Cloudflare Pages can build from the repo without Actions, so this
+  does not block deployment.
+
 ## Not done yet
 
 - Custom domain and DNS — **deferred by choice** (H-16 in the plan)
@@ -35,7 +42,7 @@ Visual checks at 1440 and 390 for home, work, case study, about, clients.
 - Citation-trace demo (Hugging Face Static Space)
 - Lighthouse run on a real host (Chrome available locally, CLI not installed)
 - CV PDFs
-- GitHub repository, issues, and project board (plan S0-08)
+- GitHub repository, issues, and project board (done: `Zeusse-Neumbi/portfolio`, project #7)
 
 ## Next
 
