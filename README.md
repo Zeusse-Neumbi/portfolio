@@ -88,6 +88,11 @@ absolute canonical, OG image, valid JSON-LD, sitemap coverage, robots and
 4. **No client-side framework** unless a component genuinely needs state. The
    first-load JavaScript budget is 30 KB.
 
+## Licence
+
+Code is MIT. Case studies, copy, and personal images are © 2026 Neumbi
+Kemgang Zeusse. See `LICENSE`.
+
 ## Status
 
 See `STATUS.md`. The custom domain is deliberately deferred; the site is built to
