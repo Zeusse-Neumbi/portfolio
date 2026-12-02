@@ -8,8 +8,7 @@
       },
       "playwright": {
         "type": "local",
-        "command": ["npx", "-y", "@playwright/mcp@latest"],
-        "disabled": true
+        "command": ["npx", "-y", "@playwright/mcp@0.0.84"]
       }
     }
   }
