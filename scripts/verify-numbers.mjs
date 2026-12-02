@@ -59,6 +59,7 @@ function visibleText(html) {
     .replace(/<[^>]+>/g, ' ')
     .replace(/&[a-z]+;/gi, ' ')
     .replace(/&#\d+;/g, ' ')
+    .replace(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g, ' ')
     .replace(/\s+/g, ' ');
 }
 

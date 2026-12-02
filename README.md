@@ -13,6 +13,8 @@ step fails if a numeral on the page cannot be traced to data.
 - Static HTML output, deployed to any static host
 - Content in JSON under `src/data/`, so the site, the CV, and the profile can
   share one source of truth later
+- One inline script: progressive motion, the citation widget, and the work
+  preview rail. No framework, no runtime dependencies
 
 The build decision is recorded in `docs/decisions/0001-zero-dependency-build.md`.
 It exists because the framework install was not reproducible on a slow
@@ -52,6 +54,28 @@ docs/
 ├── design.md              design authority
 └── decisions/             ADRs
 ```
+
+## Design
+
+The visual system is **The Living Document**: editorial print with purposeful
+motion. Read `docs/design.md` before changing anything visual.
+
+- Palette: parchment `#F5F1E8`, ink `#141413`, one teal accent `#0E5C57`
+- Composition: asymmetric grid, sticky case rail, pull quotes, inline SVG
+  architecture diagrams
+- Motion: exact tokens from OpenDesign's `animate` skill; content visible by
+  default; reduced-motion paths; no count-up on evidence numbers
+- The H1 animates transform only, never opacity, to protect LCP
+
+Design skills are vendored in `.opencode/skills/` from OpenDesign:
+`animate`, `emil-design-eng`, `emilkowalski-motion`. Craft rules are in
+`docs/design/craft/`.
+
+## SEO
+
+Every page is checked by `scripts/verify-seo.mjs`: unique title and description,
+absolute canonical, OG image, valid JSON-LD, sitemap coverage, robots and
+`llms.txt`. Run `npm run verify:seo` after any content change.
 
 ## Editing rules
 

@@ -7,10 +7,11 @@
     "dev": "node scripts/build.mjs && node scripts/serve.mjs",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs",
-    "verify": "npm run verify:numbers && npm run verify:links && npm run verify:claims && npm run verify:a11y",
+    "verify": "npm run verify:numbers && npm run verify:links && npm run verify:claims && npm run verify:a11y && npm run verify:seo",
     "verify:numbers": "node scripts/verify-numbers.mjs",
     "verify:links": "node scripts/verify-links.mjs",
     "verify:claims": "node scripts/verify-claims.mjs",
-    "verify:a11y": "node scripts/verify-a11y.mjs"
+    "verify:a11y": "node scripts/verify-a11y.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs"
   }
 }

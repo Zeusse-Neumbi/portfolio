@@ -128,7 +128,9 @@
         "label": "Public case-study repository",
         "href": "https://github.com/Zeusse-Neumbi/preps-showcase"
       }
-    ]
+    ],
+    "diagram": "/diagrams/zearn.svg",
+    "pullQuote": "It refuses to generate a question it cannot cite."
   },
   {
     "slug": "z-team-lingua",
@@ -252,7 +254,9 @@
         "label": "Release v0.3.0",
         "href": "https://github.com/Zeusse-Neumbi/z-team-lingua/releases/tag/v0.3.0-preselection"
       }
-    ]
+    ],
+    "diagram": "/diagrams/zteam.svg",
+    "pullQuote": "The translation never changes the amount."
   },
   {
     "slug": "md-file-editor",
@@ -373,7 +377,9 @@
         "label": "Releases",
         "href": "https://github.com/Zeusse-Neumbi/md-file-editor/releases"
       }
-    ]
+    ],
+    "diagram": "/diagrams/mdeditor.svg",
+    "pullQuote": "Rust owns the filesystem. The webview owns nothing."
   },
   {
     "slug": "g6coders",
@@ -488,6 +494,8 @@
         "label": "Public client",
         "href": "https://github.com/G6CODERS/polyexam-web"
       }
-    ]
+    ],
+    "diagram": "/diagrams/g6.svg",
+    "pullQuote": "The contract is the boundary, not the repository."
   }
 ]

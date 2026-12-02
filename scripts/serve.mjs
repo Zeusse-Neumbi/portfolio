@@ -4,6 +4,7 @@
  */
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
 import { extname, join, normalize } from 'node:path';
 
 const ROOT = join(process.cwd(), 'dist');
@@ -41,10 +42,19 @@ const server = createServer(async (request, response) => {
 
   try {
     const body = await readFile(path);
-    response.writeHead(200, {
-      'Content-Type': TYPES[extname(path)] ?? 'application/octet-stream',
-      'Cache-Control': 'no-store',
-    });
+    const type = TYPES[extname(path)] ?? 'application/octet-stream';
+    const compressible = /text|javascript|json|xml|svg/.test(type);
+    const acceptsGzip = String(request.headers['accept-encoding'] || '').includes('gzip');
+    if (compressible && acceptsGzip && body.length > 512) {
+      response.writeHead(200, {
+        'Content-Type': type,
+        'Content-Encoding': 'gzip',
+        'Cache-Control': 'no-store',
+      });
+      response.end(gzipSync(body));
+      return;
+    }
+    response.writeHead(200, { 'Content-Type': type, 'Cache-Control': 'no-store' });
     response.end(body);
   } catch {
     response.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });

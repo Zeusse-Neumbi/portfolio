@@ -1,0 +1,23 @@
+[
+  {
+    "id": "planner",
+    "question": "Why does the planner avoid a language model?",
+    "answer": "Because a study plan is a constraint problem, not a writing problem. The model explains; it does not decide.",
+    "source": "ZearnAI · planner contract",
+    "quote": "The daily plan is computed from exam date, remaining sections, and past performance. The model writes explanations; it does not decide what to study."
+  },
+  {
+    "id": "tiers",
+    "question": "What stops the system from inventing a fact?",
+    "answer": "Two tiers of evidence. A claim is either a verified quote from a learner-approved page, or a composition built only from verified quotes. There is no third tier.",
+    "source": "ZearnAI · evidence model",
+    "quote": "Generated facts and questions must remain traceable to learner-approved material. The product is designed around evidence and source verification, not ungrounded answers."
+  },
+  {
+    "id": "protected",
+    "question": "How does a translation layer stay safe over a banking screen?",
+    "answer": "It freezes the values that matter before translating, and checks them again afterwards. If a number, a name, or an account reference changes, the span is rejected rather than shown.",
+    "source": "Z-Team Lingua · protected-value guard",
+    "quote": "Amounts, fees, names, account numbers, phone numbers, references, and user input must remain byte-identical."
+  }
+]

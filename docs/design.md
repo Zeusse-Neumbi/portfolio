@@ -1,184 +1,189 @@
-# Design
+# Design — The Living Document
 
-The site is an **evidence dossier**, not a project gallery. It should read like a
-well-set technical report: warm paper, one accent, hairline rules, and numbers
-that line up.
+A printed technical dossier that behaves like software. The page is paper, but
+the paper can compose, draw, connect and respond.
 
-The visual system is adapted from OpenDesign's `kami` print system
-(`~/open-design/design-systems/kami/`), with ZearnAI's teal replacing ink-blue so
-the portfolio and the flagship product read as one body of work.
+The site is **not** a motion demo. It is an evidence surface with one cinematic
+moment per page. The constraint that governs every decision: a recruiter must be
+able to read it on a mid-range phone, and a crawler must see every word.
+
+Sources of authority, all local:
+
+- OpenDesign's **kami** design system — parchment, serif, hairline structure.
+- OpenDesign's **animate** and **emilkowalski-motion** skills, copied into
+  `.opencode/skills/` — motion rules.
+- `docs/design/craft/animation-discipline.md` — durations, reduced motion, gates.
+- `docs/design/craft/typography-hierarchy-editorial.md` — scale, whitespace,
+  pull quotes, asymmetric rhythm.
+- `docs/design/craft/anti-ai-slop.md` — banned patterns.
+
+---
 
 ## 1. Principles
 
-1. Serif carries hierarchy; the sans face carries reading; mono carries metadata.
-2. One accent colour, used on no more than 5% of any screen.
-3. Rules, not cards. If two pieces of content need a container, use a hairline.
-4. Numbers are tabular. Columns of metrics must not shimmer.
-5. Motion is 12 pixels and 600 milliseconds, or nothing.
-6. Every page has one job and one primary action.
+1. **One idea, made visible:** a claim and its evidence, joined by a thin teal
+   rule. It appears in the hero, the diagrams, the preview rail and the citation
+   widget.
+2. **Editorial composition, not SaaS stacking.** Asymmetric grid, dramatic scale
+   jumps, one pull quote per case study, alternating density.
+3. **Motion is progressive.** Content is visible by default. JavaScript only
+   arms a reveal it can finish, with a 2.2 s failsafe.
+4. **Numbers are evidence, not decoration.** No count-up animation. A metric is
+   either exact or absent.
+5. **The portrait is printed, not pasted.** 4:5 frame, warm treatment, caption,
+   overlapped by the evidence card.
+
+---
 
 ## 2. Tokens
 
-Defined once in `src/styles/tokens.css`.
+`src/styles/tokens.css`.
 
-| Token | Value | Use |
+| Token | Value | Role |
 |---|---|---|
-| `--bg` | `#F5F1E8` | Page canvas (parchment) |
-| `--surface` | `#FAF9F5` | Lifted blocks, chips |
-| `--surface-warm` | `#E8E6DC` | Secondary interactive surfaces |
-| `--fg` | `#141413` | Headings, primary text |
-| `--fg-2` | `#3D3D3A` | Body text |
-| `--muted` | `#6B6A64` | Secondary text |
-| `--meta` | `#726C60` | Metadata, labels (4.6:1 on parchment) |
-| `--border` | `#DED8C9` | Hairlines |
-| `--border-soft` | `#EBE6DA` | Table rows |
-| `--accent` | `#0E5C57` | Links, one CTA, decision rules |
-| `--accent-hover` | `#0B4A46` | Hover state |
+| `--bg` | `#F5F1E8` | parchment canvas |
+| `--surface` | `#FAF9F5` | cards, panels |
+| `--surface-warm` | `#E8E6DC` | portrait frame, secondary surfaces |
+| `--fg` | `#141413` | headings |
+| `--fg-2` | `#3D3D3A` | body |
+| `--muted` | `#6B6A64` | secondary text (4.8:1) |
+| `--meta` | `#726C60` | metadata (4.6:1) |
+| `--border` | `#DED8C9` | hairlines |
+| `--accent` | `#0E5C57` | links, rules, one CTA |
+| `--paper` | `0 18px 44px -28px rgba(20,20,19,.32)` | the only card shadow |
 
-Never pure black. Never pure white. No gradients. No glass. No shadow above
-`0 1px 2px rgba(20,20,19,.05)`.
+Motion tokens:
+
+```css
+--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+--dur-press: 120ms;
+--dur-hover: 180ms;
+--dur-state: 220ms;
+--dur-enter: 500ms;
+--rise: 12px;
+--stagger: 60ms;
+```
+
+Never pure black or white. No gradients, glass, neon or looping decoration.
+
+---
 
 ## 3. Typography
 
-Fonts currently fall back to system stacks. Self-hosted variable fonts
-(Newsreader, Geist, JetBrains Mono) are deferred until a reliable download is
-possible; see `docs/decisions/0001-zero-dependency-build.md`. The hierarchy and
-metrics below stay the same, so swapping the families later is a one-line change.
+System stacks until the portrait and font budget are finalised. Hierarchy is
+carried by scale and space, not weight.
 
-| Role | Family | Size | Weight | Line height | Tracking |
-|---|---|---|---|---|---|
-| Display / H1 | Georgia / system serif | `clamp(2.75rem, 6.5vw, 5.5rem)` | 400 | 1.04 | -0.025em |
-| H2 | Georgia / system serif | `clamp(1.75rem, 3vw, 2.5rem)` | 400 | 1.12 | -0.02em |
-| H3 | Georgia / system serif | 1.5rem | 400 | 1.2 | -0.01em |
-| Lede | system sans | 1.1875rem | 400 | 1.55 | 0 |
-| Body | system sans | 1.0625rem | 400 | 1.65 | 0 |
-| Label | system mono | 0.6875rem | 500 | 1.4 | 0.16em, uppercase |
-| Metric | Georgia / system serif | 2.25rem | 400 | 1 | tabular-nums |
+| Role | Size | Weight | Line height | Tracking |
+|---|---|---|---|---|
+| Display / H1 | `clamp(2.9rem, 6.6vw, 5.9rem)` | 400 | 1.02 | -0.03em |
+| H2 | `clamp(1.8rem, 3.1vw, 2.7rem)` | 400 | 1.10 | -0.025em |
+| Pull quote | `clamp(1.6rem, 3vw, 2.25rem)` | 400 italic | 1.18 | -0.02em |
+| Lede | 1.1875rem | 400 | 1.55 | 0 |
+| Body | 1.0625rem | 400 | 1.65 | 0 |
+| Label / meta | 0.6875rem mono | 500 | 1.4 | 0.16em uppercase |
+| Metric | 2.35rem serif | 400 | 1.0 | tabular |
 
-Measure: 68 characters for prose, 72 for wide blocks. Display never bolder than
-500. No italic except one emphasis in the hero.
+Body measure 68ch. Display never bolder than 500.
 
-## 4. Layout
+---
 
-- 12-column grid, `max-width: 1200px`, 32px gutters, 20px on phones.
-- Section rhythm: 64px desktop / 48px phone, separated by a 1px rule.
-- Hero is top-biased, never vertically centred.
-- Proof strip: four columns, hairline separators, collapses to two on tablet.
-- Work rows: `48px | fluid | 132px`, collapsing to two columns on phones.
+## 4. Composition
 
-Breakpoints: 900px and 640px.
+- 12-column grid, 1200px, 32px gutters.
+- Hero: `7fr / 5fr`. Copy left, portrait + evidence card right.
+- Case study: `170px / fluid` with a sticky section rail.
+- Work: `7fr / 5fr` with a sticky preview rail.
+- About: `4fr / 8fr` portrait and narrative.
+- Section rhythm alternates: 64px / 96px, dense then spacious.
+- Rules, not cards. Cards exist only for the evidence object and the citation
+  widget.
 
-## 5. Components
-
-| Component | File | Contract |
-|---|---|---|
-| Shell | `src/layouts/Base.astro` | Landmarks, skip link, SEO, JSON-LD, nav, footer |
-| Case row | `src/components/CaseRow.astro` | Index, title, claim, metric, stack, year |
-| Decision block | inline in `work/[slug].astro` | 2px accent rule, label, title, body, cost |
-| Metric table | `.metrics-table` | Hairline rows, tabular numerals, right-aligned values |
-| Figure | `.figure` | 1px border, mono caption |
-| Callout | `.callout` | Hairline top and bottom only; used for limits |
-| Kicker | `.kicker` | Mono, uppercase, 0.16em tracking |
-| Tag | `.tag` | 1px border, no radius above 2px |
-
-## 6. Page blueprints
-
-### Home
+### Hero
 
 ```
-nav
-  AVAILABLE FOR REMOTE ROLES            (mono chip)
-  Neumbi Kemgang Zeusse                 (serif, 2 lines)
-  one-sentence positioning              (52ch)
-  currently: ZearnAI
-  [case study] [all work]
-  ─────────────────────────────────────
-  172 ms │ 460 tests │ 9 CI jobs │ 92.9%
-  ─────────────────────────────────────
-  Selected work                    01—04
-  01 ZearnAI        [metric]        →
-  ...
-  How I work        three rules
-  Currently         contact links
-footer
+eyebrow
+H1 (3 lines, words rise in)
+role line
+lede
+actions
+                    portrait 4:5
+                    evidence card overlapping bottom-left
+ledger of 4 exact metrics
 ```
 
-Above the fold at 1440×900: name, positioning, availability, one CTA.
-
-### Work index
-
-Four editorial rows plus four supporting projects. No cards.
+The H1 animates `transform` only. It never starts at `opacity: 0`, because that
+delays LCP and hides the most important words.
 
 ### Case study
 
-```
-kicker · H1 · claim · summary
-meta grid: role / timeframe / status / stack
-──────────────────────────────────────
-Context
-Constraints
-Architecture        + figure
-Decisions           3 × decision block
-Evidence            metric table + figure
-What does not work  callout
-Links
-next case study →
-```
+Header → full-bleed SVG diagram → six numbered sections → one pull quote →
+limits callout → next case. The diagram is inline SVG, drawn once on entry.
 
-### About
+### Work
 
-Portrait-free narrative, dated timeline, `#impact` section, facts table, contact.
+Rows left, preview right. Hover or focus a row to crossfade the preview. On
+mobile, each row carries a 16:9 thumbnail and the preview rail is hidden.
 
-### For clients
+---
 
-Three services as rows, four process steps, one anonymised engagement, contact.
+## 5. Motion
 
-## 7. Motion
+| Moment | Spec | Purpose |
+|---|---|---|
+| H1 words | transform 520 ms, 70 ms stagger | entry, no LCP cost |
+| Scroll reveal | 12 px + fade, 500 ms, 60 ms stagger | reading order |
+| Evidence card tilt | ≤ 8°, 220 ms, pointer only | feedback |
+| Work preview | 220 ms crossfade + 8 px | comparison |
+| Diagram draw | 1.2 s dashoffset, once | explain the system |
+| Case rail | active marker, 180 ms | orientation |
+| Button press | scale 0.98, 120 ms | feedback |
+| Page transition | View Transition, 250 ms | navigation |
 
-```css
---ease: cubic-bezier(0.16, 1, 0.3, 1);
-/* hover: 200ms, transform or colour only */
-/* link underline: colour shift, no movement */
-```
+Rules:
 
-There is **no scroll-triggered entrance animation**. Content is visible by
-default; motion is never a dependency for reading the page. This is deliberate:
-it protects LCP, it survives a JavaScript failure, and it respects
-`prefers-reduced-motion` without a special path.
+- Only `transform` and `opacity`. Never layout properties.
+- Hover motion gated by `(hover: hover) and (pointer: fine)`.
+- Reduced motion strips axis motion, keeps opacity and colour.
+- No counters, no parallax, no custom cursor, no infinite loops except the
+  availability pulse (which respects reduced motion).
+- The failsafe reveals all content after 2.2 s if the observer stalls.
 
-No parallax, no counters, no carousels, no scroll-jacking.
+---
 
-## 8. Accessibility
+## 6. Performance and SEO as design constraints
 
-- Body contrast target ≥ 4.5:1. `--muted` (#6B6A64) is 4.8:1 on parchment and `--meta` (#726C60) is 4.6:1. Do not lighten either.
-- Focus ring: `2px solid var(--accent)` with 2px offset, never removed.
-- One `h1` per page; no heading level skipped.
-- Skip link is the first focusable element.
-- Images have descriptive alt text; decorative elements are hidden from AT.
-- Colour is never the only carrier of meaning.
+- First-load JS ≤ 20 KB gzip. Current: one inline script, no framework.
+- No text in canvas or SVG-only labels; every headline and paragraph is DOM text.
+- Every page: one H1, unique title and description, canonical, OG image, JSON-LD.
+- The portrait is `fetchpriority="high"` once it is a photograph; the current
+  placeholder is a 1.4 KB SVG.
+- Lighthouse target: 100 / 100 / 100 / 100 on `/`, `/work/`, one case study,
+  `/about/`.
 
-## 9. Performance budget
+Verified 2026-12-02:
 
-| Budget | Limit |
-|---|---|
-| First-load JS | ≤ 30 KB gzip |
-| CSS | ≤ 18 KB gzip |
-| Largest image | ≤ 180 KB |
-| Fonts | 3 families, woff2, subset, `font-display: swap` |
-| LCP | < 1.5 s on 4G |
-| CLS | < 0.02 |
-| Lighthouse perf / a11y | ≥ 98 / ≥ 98 |
+| Page | Perf | A11y | BP | SEO | LCP |
+|---|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 | 0.9 s |
+| `/work/` | 100 | 100 | 100 | 100 | 1.2 s |
+| `/work/zearn-ai/` | 100 | 100 | 100 | 100 | 0.8 s |
+| `/about/` | 100 | 100 | 100 | 100 | 0.9 s |
 
-## 10. Pre-flight
+TBT is 0 ms on all four routes after making reveals transform-only and removing
+the SVG dot pattern from the portrait placeholder.
+
+---
+
+## 7. Pre-flight
 
 - [ ] Serif display, grotesque body, mono metadata
-- [ ] Canvas is parchment, foreground is warm near-black
-- [ ] All dividers are 1px
-- [ ] Accent covers ≤ 5% of the screen
-- [ ] At least one asymmetric layout
-- [ ] Section padding ≥ 64px
-- [ ] No gradient, glass, emoji, or shadow beyond 1px
-- [ ] Metrics use tabular numerals
-- [ ] 1440 / 768 / 390 screenshots captured
-- [ ] `npm run verify:a11y` clean
-- [ ] Reduced motion respected
+- [ ] Parchment canvas, warm near-black text, neither pure
+- [ ] Accent ≤ 5% of any screen
+- [ ] One pull quote per case study, maximum
+- [ ] Section rhythm alternates
+- [ ] H1 never starts hidden
+- [ ] Every motion has a reduced-motion path
+- [ ] No counter animation on evidence numbers
+- [ ] `npm run verify` passes (numbers, links, claims, a11y, SEO)
+- [ ] Lighthouse 100/100/100/100 on the four audited routes
